@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammad Raihan Putra | Portofolio</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f8fc; --surface:#ffffff; --ink:#0b1220; --muted:#55627a;
+  --navy:#0f2a5c; --navy2:#1d4ed8; --line:#dfe5f0; --blob:rgba(29,78,216,.18);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0f1c; --surface:#111a2e; --ink:#f1f5fb; --muted:#9aa8c2;
+    --navy:#8fb2ff; --navy2:#5b8cff; --line:#22304f; --blob:rgba(91,140,255,.22);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0f1c; --surface:#111a2e; --ink:#f1f5fb; --muted:#9aa8c2;
+  --navy:#8fb2ff; --navy2:#5b8cff; --line:#22304f; --blob:rgba(91,140,255,.22);
+}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1.25rem;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px var(--navy2)}
+.grad{background:linear-gradient(90deg,var(--navy2),var(--navy),var(--navy2));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.btn{background:var(--ink);color:var(--bg);border-radius:999px;padding:.8rem 1.6rem;font-weight:700;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px -10px var(--navy2)}
+.btn2{border:1.5px solid var(--ink);border-radius:999px;padding:.8rem 1.6rem;font-weight:700;transition:background .25s,color .25s}
+.btn2:hover{background:var(--ink);color:var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);background:var(--blob);animation:float 12s ease-in-out infinite}
+.word{display:inline-block;opacity:0;transform:translateY(40px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--navy2);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--navy2),var(--navy));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.marquee{display:flex;gap:3rem;width:max-content;animation:scroll 28s linear infinite}
+.dot{position:relative}
+.dot::before{content:"";position:absolute;left:-2.07rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--navy2);box-shadow:0 0 0 5px var(--blob)}
+.ring{animation:spin 18s linear infinite}
+.nav-link{position:relative}
+.nav-link::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--navy2);transition:width .3s}
+.nav-link:hover::after{width:100%}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.15)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes blink{50%{opacity:0}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.word,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur" style="background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)">
+  <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#home" class="font-extrabold text-lg tracking-tight">Raihan<span class="grad">.</span></a>
+    <ul class="hidden md:flex gap-8 text-sm font-medium">
+      <li><a class="nav-link" href="#tentang">Tentang</a></li>
+      <li><a class="nav-link" href="#pendidikan">Pendidikan</a></li>
+      <li><a class="nav-link" href="#pengalaman">Pengalaman</a></li>
+      <li><a class="nav-link" href="#keahlian">Keahlian</a></li>
+      <li><a class="nav-link" href="#kontak">Kontak</a></li>
+    </ul>
+    <button id="menuBtn" class="md:hidden p-2" aria-label="Menu">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h18M4 13h18M4 19h18"/></svg>
+    </button>
+  </nav>
+  <div id="menu" class="hidden md:hidden px-5 pb-4 flex-col gap-3 text-sm font-medium">
+    <a href="#tentang">Tentang</a><a href="#pendidikan">Pendidikan</a><a href="#pengalaman">Pengalaman</a><a href="#keahlian">Keahlian</a><a href="#kontak">Kontak</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
+  <div class="blob w-72 h-72 -top-10 -left-10"></div>
+  <div class="blob w-96 h-96 bottom-0 right-0" style="animation-delay:-5s"></div>
+  <div class="relative max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center w-full">
+    <div>
+      <p class="text-sm font-bold tracking-widest uppercase muted mb-4">Halo, saya Muhammad Raihan Putra</p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">
+        <span class="word" style="animation-delay:.1s">A</span>
+        <span class="word" style="animation-delay:.25s">journey</span>
+        <span class="word" style="animation-delay:.4s">of</span>
+        <span class="word grad" style="animation-delay:.55s">Knowledge,</span>
+        <span class="word grad" style="animation-delay:.7s">Care</span>
+        <span class="word" style="animation-delay:.85s">&amp;</span>
+        <span class="word grad" style="animation-delay:1s">Impact</span>
+      </h1>
+      <p class="mt-6 text-lg muted h-8"><span id="typed"></span><span class="cursor"></span></p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#kontak" class="btn">Hubungi Saya</a>
+        <a href="#tentang" class="btn2">Kenali Saya</a>
+      </div>
+    </div>
+    <div class="flex flex-col items-center gap-6">
+      <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+        <div class="ring absolute inset-0 rounded-full" style="border:2px dashed var(--navy2)"></div>
+        <!-- Ganti foto.jpg dengan nama file fotomu -->
+        <img src="foto.jpg" alt="Foto Muhammad Raihan Putra" class="absolute inset-5 w-[calc(100%-2.5rem)] h-[calc(100%-2.5rem)] rounded-full object-cover shadow-2xl" style="object-position:center 22%;border:4px solid var(--surface)">
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="card px-4 py-2 text-sm font-bold" style="animation:bob 4s ease-in-out infinite">Fresh Graduate</span>
+        <span class="card px-4 py-2 text-sm font-bold" style="animation:bob 4s ease-in-out infinite -2s">Administrasi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" class="py-24">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-5 gap-10">
+    <div class="md:col-span-2 reveal">
+      <p class="text-sm font-bold tracking-widest uppercase muted">Tentang Saya</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Profesional yang peduli dan komunikatif.</h2>
+    </div>
+    <div class="md:col-span-3 reveal">
+      <p class="text-lg muted leading-relaxed">Saya seorang profesional di bidang administrasi dengan kemampuan kepemimpinan yang baik dalam tim, serta mampu berkomunikasi dengan kuat. Saya senang belajar hal baru, bekerja dengan sepenuh hati, dan memberi dampak nyata bagi lingkungan kerja.</p>
+      <div class="grid grid-cols-3 gap-4 mt-8">
+        <div class="card p-4 text-center"><div class="text-3xl font-extrabold grad">2+</div><div class="text-xs muted mt-1">Tahun pengalaman</div></div>
+        <div class="card p-4 text-center"><div class="text-3xl font-extrabold grad">3</div><div class="text-xs muted mt-1">Perusahaan</div></div>
+        <div class="card p-4 text-center"><div class="text-3xl font-extrabold grad">2</div><div class="text-xs muted mt-1">Bahasa</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section id="pendidikan" class="py-24" style="background:var(--surface)">
+  <div class="max-w-3xl mx-auto px-5">
+    <div class="reveal mb-12">
+      <p class="text-sm font-bold tracking-widest uppercase muted">Pendidikan</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Perjalanan belajar</h2>
+    </div>
+    <ol class="ml-4 pl-8 space-y-8" style="border-left:2px solid var(--line)">
+      <li class="dot reveal"><div class="text-sm font-bold" style="color:var(--navy2)">2028</div><div class="text-lg font-bold">SMKN 2 Cipatujah</div></li>
+      <li class="dot reveal"><div class="text-sm font-bold" style="color:var(--navy2)">2025</div><div class="text-lg font-bold">MTsN 12 Tasikmalaya</div></li>
+      <li class="dot reveal"><div class="text-sm font-bold" style="color:var(--navy2)">2021</div><div class="text-lg font-bold">SD Negeri Cikawungading</div></li>
+      <li class="dot reveal"><div class="text-sm font-bold" style="color:var(--navy2)">2015</div><div class="text-lg font-bold">TK Bahrul Huda</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PENGALAMAN -->
+<section id="pengalaman" class="py-24">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="reveal mb-12">
+      <p class="text-sm font-bold tracking-widest uppercase muted">Pengalaman Kerja</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Pernah bekerja di</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card p-6 reveal"><div class="w-12 h-12 rounded-xl flex items-center justify-center font-extrabold text-white mb-4" style="background:#0b1220">AM</div><h3 class="font-bold text-lg">PT. Amman Mineral Internasional</h3><p class="muted text-sm mt-2">Administrasi &amp; dukungan operasional.</p></div>
+      <div class="card p-6 reveal" style="transition-delay:.1s"><div class="w-12 h-12 rounded-xl flex items-center justify-center font-extrabold text-white mb-4" style="background:#0f2a5c">BR</div><h3 class="font-bold text-lg">PT Bank Rakyat Indonesia (Persero)</h3><p class="muted text-sm mt-2">Administrasi &amp; pelayanan.</p></div>
+      <div class="card p-6 reveal" style="transition-delay:.2s"><div class="w-12 h-12 rounded-xl flex items-center justify-center font-extrabold text-white mb-4" style="background:#1d4ed8">BY</div><h3 class="font-bold text-lg">PT Bayan Resources</h3><p class="muted text-sm mt-2">Administrasi &amp; koordinasi tim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KEAHLIAN -->
+<section id="keahlian" class="py-24" style="background:var(--surface)">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12">
+    <div class="reveal">
+      <p class="text-sm font-bold tracking-widest uppercase muted">Keahlian</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-8">Yang saya kuasai</h2>
+      <div class="space-y-5">
+        <div><div class="flex justify-between text-sm font-bold mb-2"><span>Bahasa Indonesia &amp; Inggris</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+        <div><div class="flex justify-between text-sm font-bold mb-2"><span>Desain perangkat lunak</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+        <div><div class="flex justify-between text-sm font-bold mb-2"><span>Mengoperasikan komputer</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+        <div><div class="flex justify-between text-sm font-bold mb-2"><span>Komunikasi interpersonal</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+        <div><div class="flex justify-between text-sm font-bold mb-2"><span>Kerja sama tim</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+      </div>
+    </div>
+    <div class="reveal flex flex-wrap gap-3 content-center">
+      <span class="card px-4 py-2 text-sm font-bold">Administrasi</span>
+      <span class="card px-4 py-2 text-sm font-bold">Kepemimpinan</span>
+      <span class="card px-4 py-2 text-sm font-bold">Komunikasi</span>
+      <span class="card px-4 py-2 text-sm font-bold">Desain</span>
+      <span class="card px-4 py-2 text-sm font-bold">Komputer</span>
+      <span class="card px-4 py-2 text-sm font-bold">Teamwork</span>
+      <span class="card px-4 py-2 text-sm font-bold">English</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="py-8 overflow-hidden" style="background:#0b1220;color:#fff">
+  <div class="marquee text-2xl font-extrabold tracking-tight whitespace-nowrap">
+    <span>Knowledge ✦ Care ✦ Impact ✦</span><span>Knowledge ✦ Care ✦ Impact ✦</span><span>Knowledge ✦ Care ✦ Impact ✦</span><span>Knowledge ✦ Care ✦ Impact ✦</span>
+    <span>Knowledge ✦ Care ✦ Impact ✦</span><span>Knowledge ✦ Care ✦ Impact ✦</span><span>Knowledge ✦ Care ✦ Impact ✦</span><span>Knowledge ✦ Care ✦ Impact ✦</span>
+  </div>
+</div>
+
+<!-- KONTAK -->
+<section id="kontak" class="py-24">
+  <div class="max-w-3xl mx-auto px-5 text-center reveal">
+    <p class="text-sm font-bold tracking-widest uppercase muted">Kontak</p>
+    <h2 class="text-3xl sm:text-5xl font-extrabold mt-2">Mari <span class="grad">berkolaborasi</span>.</h2>
+    <p class="muted mt-4">Terbuka untuk peluang kerja dan kerja sama baru.</p>
+    <div class="grid sm:grid-cols-2 gap-4 mt-10 text-sm">
+      <a href="tel:+6281222742938" class="card p-5"><div class="font-bold">Telepon</div><div class="muted mt-1">+62 812-2274-2938</div></a>
+      <a href="mailto:raihanoppo842@gmail.com" class="card p-5"><div class="font-bold">Email</div><div class="muted mt-1 break-all">raihanoppo842@gmail.com</div></a>
+      <a href="https://www.instagram.com/bunud2025?dmpr=MTNlbzFhbXQ3c2VicA==" target="_blank" rel="noopener noreferrer" class="card p-5"><div class="font-bold">Instagram</div><div class="muted mt-1">@bunud2025</div></a>
+      <a href="https://www.tiktok.com/@raihanhanbangbunu" target="_blank" rel="noopener noreferrer" class="card p-5"><div class="font-bold">TikTok</div><div class="muted mt-1">@raihanhanbangbunu</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="py-8 text-center text-sm muted" style="border-top:1px solid var(--line)">
+  © <span id="yr">2026</span> Muhammad Raihan Putra. A journey of Knowledge, Care &amp; Impact.
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('menuBtn').addEventListener('click',function(){
+  var m=document.getElementById('menu'); m.classList.toggle('hidden'); m.classList.toggle('flex');
+});
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){
+  var m=document.getElementById('menu'); m.classList.add('hidden'); m.classList.remove('flex');
+});});
+
+// Efek mengetik
+var roles=['Fresh Graduate','Administrasi','Komunikator yang kuat','Pembelajar sepanjang hayat'];
+var ri=0,ci=0,del=false,el=document.getElementById('typed');
+function type(){
+  var w=roles[ri];
+  el.textContent=w.substring(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,80);}
+  else if(!del){del=true;setTimeout(type,1400);}
+  else if(ci>0){ci--;setTimeout(type,40);}
+  else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300);}
+}
+type();
+
+// Animasi muncul saat scroll + bar keahlian
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){
+    e.target.classList.add('show');
+    e.target.querySelectorAll('.bar>i').forEach(function(b){b.style.width=b.dataset.w+'%';});
+    io.unobserve(e.target);
+  }
+});},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(n){io.observe(n);});
+</script>
+</body>
+</html>
